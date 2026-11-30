@@ -434,8 +434,8 @@ in
       # Attempt unlock keyring upon login
       gnome.enableGnomeKeyring = true;
 
-      # Allow fingerprint authentication for greetd
-      greetd.fprintAuth = true;
+      # Allow fingerprint authentication for greetd (greetd includes login and login is only used in greetd)
+      login.fprintAuth = true;
     };
   };
 
@@ -648,8 +648,11 @@ in
     # Enable Gnome Keyring
     gnome.gnome-keyring.enable = true;
 
-    # Let's see if this gets rid of the systemd unit?
+    # Enable the fprintd daemon,
+    # But disable fingerprint authentication to all PAM modules (can do it on a per-service basis)
+    # See: https://github.com/NixOS/nixpkgs/issues/442117
     fprintd.enable = true;
+    fprintd.enablePam = false;
 
     # Enable CUPS for printing
     printing = {
@@ -779,7 +782,7 @@ in
         "video" # Required by sway?
         "adbusers" # adb
         "libvirtd" # libvirt / kvm2 driver (minikube)
-        "wireshark" # wireshark
+        "wireshark"
       ];
     };
 
