@@ -211,7 +211,6 @@ let
     wget
     yq
     # Source version control
-    git
     git-cliff
     gh
     lazygit
@@ -521,6 +520,13 @@ in
   # Programs options
   #-------------------------------------------------------
   programs = {
+
+    # Git
+    git = {
+      enable = true;
+      lfs.enable = true;
+    };
+
     # Seahorse (GUI for Gnome Keyring)
     seahorse.enable = true;
 
