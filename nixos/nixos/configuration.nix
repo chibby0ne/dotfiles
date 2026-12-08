@@ -186,6 +186,7 @@ let
   ];
 
   shellToolsPackages = with pkgs; [
+    procps
     age
     chafa
     bash
