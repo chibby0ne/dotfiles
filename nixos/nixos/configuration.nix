@@ -85,6 +85,7 @@ let
     cabal-install
     # typescript
     typescript
+    pnpm
     # go
     go
     protobuf
