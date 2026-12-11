@@ -113,7 +113,7 @@ let
   ];
 
   idePackages = with pkgs; [
-    jetbrains.idea
+    intellij-idea
     claude-monitor
     claude-code
     pi-coding-agent
