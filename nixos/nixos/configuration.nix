@@ -474,10 +474,12 @@ in
       automatic = true;
       dates = [ "weekly" ];
     };
-    settings.auto-optimise-store = true;
-    # Avoid writing --extra-experimental-features 'nix-command flakes' for certain nix commands
-    # https://discourse.nixos.org/t/error-experimental-nix-feature-nix-command-is-disabled/18089/7
-    extraOptions = ''experimental-features = nix-command flakes'';
+    settings = {
+      auto-optimise-store = true;
+      # Avoid writing --extra-experimental-features 'nix-command flakes' for certain nix commands
+      # https://discourse.nixos.org/t/error-experimental-nix-feature-nix-command-is-disabled/18089/7
+      experimental-features = ["nix-command" "flakes"];
+    };
   };
 
   #-------------------------------------------------------
