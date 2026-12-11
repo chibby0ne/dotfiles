@@ -525,6 +525,9 @@ in
   #-------------------------------------------------------
   programs = {
 
+    # devenv
+    devenv.enable = true;
+
     # Git
     git = {
       enable = true;
