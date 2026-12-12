@@ -6,6 +6,7 @@
   config,
   lib,
   pkgs,
+  inputs,
   ...
 }:
 
@@ -285,7 +286,6 @@ let
     google-chrome
     lynx
     tor-browser
-    googleearth-pro
   ];
 
   specialFileViewersPackages = with pkgs; [
@@ -635,7 +635,6 @@ in
     config = {
       # Accept android sdk license (neccessary for android-studio)
       android_sdk.accept_license = true;
-      permittedInsecurePackages = [ "googleearth-pro-7.3.7.1155" ];
       allowUnfree = true;
     };
   };
