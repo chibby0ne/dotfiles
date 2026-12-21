@@ -236,3 +236,6 @@ for_window [app_id="vlc"] inhibit_idle fullscreen
 # Thus it activates the graphical-session which in turn should be enough to activate xdg-portal
 # See here: https://discourse.nixos.org/t/graphical-session-target-does-not-get-activated-by-sway/79369
 include /etc/sway/config.d/*
+
+# Files that shouldn't be in public version control i.e: showing specific filenames, shortcuts, etc...
+include ~/.config/sway/config.d/*
