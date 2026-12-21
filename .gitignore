@@ -5,3 +5,4 @@ ranger/tagged
 
 # Logs from automated nixos updates
 nixos-switch.log
+sway/config.d/
