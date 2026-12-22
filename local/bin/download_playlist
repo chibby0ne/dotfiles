@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 
 
-if [[ $# -ne 1 ]]; then
-    echo USAGE: ./download_playlist PLAYLIST_LINK
+if [[ $# -lt 1 ]]; then
+    echo USAGE: ./download_playlist ARGS...
     exit 1
 fi
 
 # Best video and best audio (whose language is english) and merge it into a mkv container
-yt-dlp -f 'bv+ba[language^=en]' --merge-output-format mkv $1
+yt-dlp -f 'bv+ba[language^=en]' --merge-output-format mkv "$@"
